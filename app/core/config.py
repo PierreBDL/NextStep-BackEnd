@@ -1,12 +1,12 @@
-"""Configuration lue depuis le fichier .env."""
+"""Configuration loaded from the .env file."""
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
 class Settings(BaseSettings):
-    """Variables d'environnement de l'API."""
-    # parametre de comment charger le fichier 
-    # env_file : recuperer les valeurs du .env en fallback des valeurs systems
+    """API environment variables."""
+    # how the settings file is loaded
+    # env_file: read values from .env as a fallback for system environment variables
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     postgres_user: str

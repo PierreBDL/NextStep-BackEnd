@@ -1,23 +1,23 @@
-"""Connexion à la base de données."""
+"""Database connection."""
 
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from sqlalchemy.orm import DeclarativeBase
 from collections.abc import AsyncGenerator
 from app.core.config import settings
 
-# connexion à la base
+# database engine
 engine = create_async_engine(settings.database_url)
 
-# fabrique de sessions
+# session factory
 SessionLocal = async_sessionmaker(bind=engine, expire_on_commit=False)
 
-# Creation d'une session vers la db
+# Open a database session
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """Fournit une session par requête."""
+    """Provide one session per request."""
     async with SessionLocal() as db:
         yield db
 
 
-"""Classe de base des modèles."""
 class Base(DeclarativeBase):
+    """Base class for models."""
     pass

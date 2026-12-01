@@ -1,12 +1,13 @@
 services:
   db:
     image: postgres:16
+    # same credentials as the API (read from .env)
     environment:
-      POSTGRES_USER: yboost
-      POSTGRES_PASSWORD: yboost
-      POSTGRES_DB: yboost
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5433:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
